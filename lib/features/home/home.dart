@@ -53,7 +53,10 @@ class Homepage extends StatelessWidget {
                     itemCount: subjects.length,
                     itemBuilder: (context, index) {
                       final subject = subjects[index];
-                       return SubjectCard(item: subject);
+                      return Padding(
+                        padding: const EdgeInsets.all(4.0),
+                        child: SubjectCard(item: subject),
+                      );
                     },
                   ),
                 ),

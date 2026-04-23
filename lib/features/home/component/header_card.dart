@@ -66,7 +66,7 @@ class HeaderCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 1),
                     Text(
-                      'ALEJANDRO TORRES C.',
+                      'Rafael Vargas',
                       style: GoogleFonts.montserrat(
                         color: Colors.white,
                         fontSize: 24,
