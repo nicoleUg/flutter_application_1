@@ -14,26 +14,31 @@ class Homepage extends StatelessWidget {
         title: 'PLATAFORMAS\nMÓVILES',
         score: 87,
         iconPath: 'assets/icons/mobile.png',
+        color: const Color.fromARGB(255, 204, 187, 58),
       ),
       SubjectItem(
         title: 'INTELIGENCIA\nARTIFICIAL',
         score: 85,
         iconPath: 'assets/icons/ai.png',
+        color: const Color(0xFF0E5A96),
       ),
       SubjectItem(
         title: 'INGENIERÍA DE\nSOFTWARE',
         score: 89,
         iconPath: 'assets/icons/software.png',
+        color: const Color(0xFF0E5A96),
       ),
       SubjectItem(
         title: 'REDES DE\nCOMPUTADORAS',
         score: 84,
         iconPath: 'assets/icons/networks.png',
+        color: const Color(0xFF0E5A96),
       ),
       SubjectItem(
         title: 'TESIS DE GRADO I',
         score: 75,
         iconPath: 'assets/icons/thesis.png',
+        color: const Color(0xFF0E5A96),
       ),
     ];
     return Scaffold(
