@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/features/home/component/header_card.dart';
 import 'package:flutter_application_1/features/home/domain/subject_item.dart';
 
 class Homepage extends StatelessWidget {
@@ -7,7 +8,7 @@ class Homepage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
        
-       final subjects = <SubjectItem>[
+     final subjects = <SubjectItem>[
       SubjectItem(
         title: 'PLATAFORMAS\nMÓVILES',
         score: 87,
@@ -35,8 +36,30 @@ class Homepage extends StatelessWidget {
       ),
     ];
     return Scaffold(
-      appBar: AppBar(title: Text('Home Page')),
-      body: Center(child: Text('Welcome to the Home Page!')),
+      backgroundColor: const Color(0xFFEFF2F3),
+      // appBar: AppBar(title: Text('Home Page')),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: Column(
+              children: [
+                const HeaderCard(),
+                const SizedBox(height: 20),
+                // Expanded(
+                //   child: ListView.builder(
+                //     itemCount: subjects.length,
+                //     itemBuilder: (context, index) {
+                //       final subject = subjects[index];
+                //       // return SubjectCard(subject: subject);
+                //     },
+                //   ),
+                // ),
+              ],
+            ),
+          ),
+        )
+      )
     );
   }
 }
