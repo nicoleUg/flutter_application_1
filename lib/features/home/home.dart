@@ -44,6 +44,7 @@ class Homepage extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 420),
             child: Column(
+              
               children: [
                 const HeaderCard(),
                 const SizedBox(height: 20),
