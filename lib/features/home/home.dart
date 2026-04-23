@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/features/home/component/header_card.dart';
+import 'package:flutter_application_1/features/home/component/subject_card.dart';
 import 'package:flutter_application_1/features/home/domain/subject_item.dart';
 
 class Homepage extends StatelessWidget {
@@ -46,15 +47,15 @@ class Homepage extends StatelessWidget {
               children: [
                 const HeaderCard(),
                 const SizedBox(height: 20),
-                // Expanded(
-                //   child: ListView.builder(
-                //     itemCount: subjects.length,
-                //     itemBuilder: (context, index) {
-                //       final subject = subjects[index];
-                //       // return SubjectCard(subject: subject);
-                //     },
-                //   ),
-                // ),
+                Expanded(
+                  child: ListView.builder(
+                    itemCount: subjects.length,
+                    itemBuilder: (context, index) {
+                      final subject = subjects[index];
+                       return SubjectCard(item: subject);
+                    },
+                  ),
+                ),
               ],
             ),
           ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 class HeaderCard extends StatelessWidget {
   const HeaderCard({super.key});
 
@@ -15,10 +16,7 @@ class HeaderCard extends StatelessWidget {
           bottomRight: Radius.circular(16),
         ),
         gradient: LinearGradient(
-          colors: [
-            Color(0xFF0C4E83),
-            Color(0xFF0A3E6C),
-          ],
+          colors: [Color(0xFF0C4E83), Color(0xFF0A3E6C)],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ),
@@ -46,18 +44,11 @@ class HeaderCard extends StatelessWidget {
                 height: 56,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  border: Border.all(color: const Color(0xFFD2B565), width: 2),
                   image: const DecorationImage(
-                    image: AssetImage('assets/images/ucb_logo.png'),
+                    image: AssetImage('assets/images/logo_ucb.png'),
                     fit: BoxFit.cover,
                   ),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Color(0x66000000),
-                      blurRadius: 5,
-                      offset: Offset(0, 2),
-                    )
-                  ],
+
                 ),
               ),
               const SizedBox(width: 12),
