@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'package:google_fonts/google_fonts.dart';
 class HeaderCard extends StatelessWidget {
   const HeaderCard({super.key});
 
@@ -29,13 +29,13 @@ class HeaderCard extends StatelessWidget {
           Center(
             child: Text(
               'UCB - Portal Académico',
-              // style: GoogleFonts.montserrat(
-              //   fontSize: 27,
-              //   color: Colors.white,
-              //   fontWeight: FontWeight.w700,
-              //   letterSpacing: 0.1,
-              //   shadows: const [Shadow(blurRadius: 2, color: Colors.black45)],
-              // ),
+              style: GoogleFonts.montserrat(
+                fontSize: 27,
+                color: Colors.white,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.1,
+                shadows: const [Shadow(blurRadius: 2, color: Colors.black45)],
+              ),
             ),
           ),
           const SizedBox(height: 12),
@@ -67,38 +67,38 @@ class HeaderCard extends StatelessWidget {
                   children: [
                     Text(
                       'Nombre del Estudiante:',
-                      // style: GoogleFonts.montserrat(
-                      //   color: Colors.white,
-                      //   fontSize: 14,
-                      //   fontWeight: FontWeight.w500,
-                      // ),
+                      style: GoogleFonts.montserrat(
+                        color: Colors.white,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                     const SizedBox(height: 1),
                     Text(
                       'ALEJANDRO TORRES C.',
-                      // style: GoogleFonts.montserrat(
-                      //   color: Colors.white,
-                      //   fontSize: 24,
-                      //   height: 1.05,
-                      //   fontWeight: FontWeight.w800,
-                      // ),
+                      style: GoogleFonts.montserrat(
+                        color: Colors.white,
+                        fontSize: 24,
+                        height: 1.05,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       'Carrera: ingeniería de Sistemas',
-                      // style: GoogleFonts.montserrat(
-                      //   color: Colors.white,
-                      //   fontSize: 13.5,
-                      //   fontWeight: FontWeight.w500,
-                      // ),
+                      style: GoogleFonts.montserrat(
+                        color: Colors.white,
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                     Text(
                       '9° Semestre | Registro: 10456',
-                      // style: GoogleFonts.montserrat(
-                      //   color: Colors.white,
-                      //   fontSize: 13.5,
-                      //   fontWeight: FontWeight.w500,
-                      // ),
+                      style: GoogleFonts.montserrat(
+                        color: Colors.white,
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ],
                 ),
