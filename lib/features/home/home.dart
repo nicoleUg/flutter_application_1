@@ -8,8 +8,7 @@ class Homepage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-       
-     final subjects = <SubjectItem>[
+    final subjects = <SubjectItem>[
       SubjectItem(
         title: 'PLATAFORMAS\nMÓVILES',
         score: 87,
@@ -43,33 +42,31 @@ class Homepage extends StatelessWidget {
     ];
     return Scaffold(
       backgroundColor: const Color(0xFFEFF2F3),
-      // appBar: AppBar(title: Text('Home Page')),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 420),
-            child: Column(
-              
-              children: [
-                const HeaderCard(),
-                const SizedBox(height: 20),
-                Expanded(
-                  child: ListView.builder(
-                    itemCount: subjects.length,
-                    itemBuilder: (context, index) {
-                      final subject = subjects[index];
-                      return Padding(
-                        padding: const EdgeInsets.all(4.0),
-                        child: SubjectCard(item: subject),
-                      );
-                    },
-                  ),
+      body: Column(
+        children: [
+          const HeaderCard(),
+          const SizedBox(height: 20),
+
+          Expanded(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 420),
+                child: ListView.builder(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  itemCount: subjects.length,
+                  itemBuilder: (context, index) {
+                    final subject = subjects[index];
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 12.0),
+                      child: SubjectCard(item: subject),
+                    );
+                  },
                 ),
-              ],
+              ),
             ),
           ),
-        )
-      )
+        ],
+      ),
     );
   }
 }
