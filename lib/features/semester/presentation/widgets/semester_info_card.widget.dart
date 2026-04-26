@@ -34,9 +34,23 @@ class SemesterInfoCard extends StatelessWidget {
             "SEMESTRE ${semesterNumber == 1 ? "I" : "II"} - $semesterAge",
             style: TextStyle(fontWeight: FontWeight.w900, fontSize: 22),
           ),
-          Text(
-            "Promedio General:${semesterGrade.round()}/100",
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500)
+
+          Text.rich(
+            TextSpan(
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+              children: [
+                TextSpan(
+                  text: "Promedio General: "
+                ),
+                TextSpan(
+                  text: "${semesterGrade.round()}",
+                  style: TextStyle(fontWeight: .bold)
+                ),
+                TextSpan(
+                  text: " / 100"
+                )
+              ]
+            )
           )
         ],
       ),

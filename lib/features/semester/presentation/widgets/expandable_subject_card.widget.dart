@@ -115,9 +115,23 @@ class _ExpandableSubjectCardState extends State<ExpandableSubjectCard> {
 
         const SizedBox(height: 20),
 
-        Text(
-          "Nota final ${widget.item.score} / 100 ${widget.item.score < 60 ? "(Reprobado)" : "(Aprobado)"}",
-          style: TextStyle(fontSize: 16),
+        Text.rich(
+          TextSpan(
+            style: const TextStyle(fontSize: 16, color: Colors.black),
+            children: [
+              TextSpan(
+                text: "Nota final: ${widget.item.score} / 100 ",
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+              TextSpan(
+                text: widget.item.score < 60 ? "(Reprobado)" : "(Aprobado)",
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: widget.item.score < 60 ? Colors.red : Colors.green,
+                ),
+              ),
+            ],
+          ),
         ),
 
         const SizedBox(height: 6),

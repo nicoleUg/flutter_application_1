@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/features/home/home.dart';
+//import 'package:flutter_application_1/features/home/home.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_application_1/features/semester/presentation/pages/semester.page.dart';
 
@@ -19,6 +19,7 @@ class MainApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: SemesterPage(),
+      //home: Homepage()
     );
   }
 }
