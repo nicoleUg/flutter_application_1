@@ -29,6 +29,7 @@ class SubjectItemsDetailsRepository {
           practicalWorkGrade: 87,
           finalTestGrade: 88,
           attendance: 90.0,
+          code: "ISW-130"
         ),
         SubjectItemDetails(
           title: 'INTELIGENCIA ARTIFICIAL',
@@ -42,6 +43,7 @@ class SubjectItemsDetailsRepository {
           practicalWorkGrade: 87,
           finalTestGrade: 88,
           attendance: 90.0,
+          code: "ISW-131"
         ),
         SubjectItemDetails(
           title: 'INGENIERÍA DE SOFTWARE',
@@ -55,6 +57,7 @@ class SubjectItemsDetailsRepository {
           practicalWorkGrade: 87,
           finalTestGrade: 88,
           attendance: 90.0,
+          code: "ISW-132"
         ),
         SubjectItemDetails(
           title: 'REDES DE COMPUTADORAS',
@@ -68,6 +71,7 @@ class SubjectItemsDetailsRepository {
           practicalWorkGrade: 87,
           finalTestGrade: 88,
           attendance: 90.0,
+          code: "ISW-133"
         ),
         SubjectItemDetails(
           title: 'TESIS DE GRADO I',
@@ -81,6 +85,7 @@ class SubjectItemsDetailsRepository {
           practicalWorkGrade: 87,
           finalTestGrade: 88,
           attendance: 90.0,
+          code: "ISW-134"
         ),
       ],
     );

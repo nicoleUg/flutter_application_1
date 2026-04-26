@@ -8,6 +8,7 @@ class SubjectItemDetails extends SubjectItem {
   final int practicalWorkGrade;
   final int finalTestGrade;
   final double attendance;
+  final String code;
 
-  SubjectItemDetails({required super.title, required super.score, required super.iconPath, required super.color, required this.professor, required this.credits, required this.firstMidtermGrade, required this.secondMidtermGrade, required this.practicalWorkGrade, required this.finalTestGrade, required this.attendance,});
+  SubjectItemDetails({required super.title, required super.score, required super.iconPath, required super.color, required this.professor, required this.credits, required this.firstMidtermGrade, required this.secondMidtermGrade, required this.practicalWorkGrade, required this.finalTestGrade, required this.attendance, required this.code});
 }
