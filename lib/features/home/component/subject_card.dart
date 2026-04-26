@@ -3,7 +3,7 @@ import 'package:flutter_application_1/features/home/domain/subject_item.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class SubjectCard extends StatelessWidget {
-  const SubjectCard({required this.item});
+  const SubjectCard({super.key, required this.item});
 
   final SubjectItem item;
 
@@ -32,11 +32,7 @@ class SubjectCard extends StatelessWidget {
                 height: 42,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(9),
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF0E5A96), Color(0xFF0A3E6E)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: item.color
                 ),
                 child: Padding(
                   padding: const EdgeInsets.all(8),
