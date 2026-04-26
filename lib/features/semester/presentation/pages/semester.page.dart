@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/features/home/component/header_card.dart';
-import 'package:flutter_application_1/features/semester/domain/entities/subject_item_details.dart';
+import 'package:flutter_application_1/features/semester/domain/entities/semester_information.dart';
 import 'package:flutter_application_1/features/semester/infrastructure/subject_items_details_repository.dart';
+import 'package:flutter_application_1/features/semester/presentation/widgets/semester_info_card.widget.dart';
 
 class SemesterPage extends StatelessWidget {
   SemesterPage({super.key});
@@ -13,14 +14,24 @@ class SemesterPage extends StatelessWidget {
       backgroundColor: const Color(0xFFEFF2F3),
       body: Column(
         children: [
-          const HeaderCard(bottomPadding: 80),
+          const HeaderCard(bottomPadding: 70),
           const SizedBox(height: 20),
+
+          Transform.translate(
+            offset: const Offset(0, -50),
+            child: Column(
+              children: [
+                SemesterInfoCard(semesterNumber: 1, semesterAge: 2026, semesterGrade: 88)
+              ],
+            )
+          ),
+
           Expanded(
             child: Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 420),
-                child: FutureBuilder<List<SubjectItemDetails>>(
-                  future: subjectDetailsRepository.getSubjectItemsDetails(),
+                child: FutureBuilder<SemesterInformation>(
+                  future: subjectDetailsRepository.getSemesterInformation(),
                   builder: (context, snapshot) {
                     if(snapshot.connectionState == ConnectionState.waiting) {
                       return Center(child: CircularProgressIndicator());
@@ -29,7 +40,8 @@ class SemesterPage extends StatelessWidget {
                       return Center(child: Text("Hubo un error al obtener la informacion"));
                     }
                     
-                    final subjects = snapshot.data!;
+                    final semesterInformation = snapshot.data!;
+                    final subjects = semesterInformation.subjectItemsWithDetails;
 
                     return ListView.builder(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
