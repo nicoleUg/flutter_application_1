@@ -13,8 +13,8 @@ class HeaderCard extends StatelessWidget {
       decoration: const BoxDecoration(
         color: Color(0xFF0B4E84),
         borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(32),
-          bottomRight: Radius.circular(32),
+          bottomLeft: Radius.circular(20),
+          bottomRight: Radius.circular(20),
         ),
         gradient: LinearGradient(
           colors: [Color(0xFF0C4E83), Color(0xFF0A3E6C)],

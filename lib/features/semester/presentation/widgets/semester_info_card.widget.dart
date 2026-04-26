@@ -15,15 +15,29 @@ class SemesterInfoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-      color: Colors.white,
+      padding: EdgeInsets.symmetric(vertical: 8),
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: const [
+          BoxShadow(
+            color: Colors.black12,
+            blurRadius: 10,
+            offset: Offset(0, 4)
+          )
+        ]
+      ),
       child: Column(
-        spacing: 8,
         children: [
           Text(
-            "SEMESTRE ${semesterNumber == 1 ? "I" : "II"}",
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+            "SEMESTRE ${semesterNumber == 1 ? "I" : "II"} - $semesterAge",
+            style: TextStyle(fontWeight: FontWeight.w900, fontSize: 22),
           ),
+          Text(
+            "Promedio General:${semesterGrade.round()}/100",
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500)
+          )
         ],
       ),
     );

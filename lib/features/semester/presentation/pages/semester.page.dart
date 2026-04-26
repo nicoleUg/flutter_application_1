@@ -15,47 +15,52 @@ class SemesterPage extends StatelessWidget {
       body: Column(
         children: [
           const HeaderCard(bottomPadding: 70),
-          const SizedBox(height: 20),
-
-          Transform.translate(
-            offset: const Offset(0, -50),
-            child: Column(
-              children: [
-                SemesterInfoCard(semesterNumber: 1, semesterAge: 2026, semesterGrade: 88)
-              ],
-            )
-          ),
-
+        
           Expanded(
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 420),
-                child: FutureBuilder<SemesterInformation>(
-                  future: subjectDetailsRepository.getSemesterInformation(),
-                  builder: (context, snapshot) {
-                    if(snapshot.connectionState == ConnectionState.waiting) {
-                      return Center(child: CircularProgressIndicator());
-                    }
-                    else if(snapshot.hasError) {
-                      return Center(child: Text("Hubo un error al obtener la informacion"));
-                    }
-                    
-                    final semesterInformation = snapshot.data!;
-                    final subjects = semesterInformation.subjectItemsWithDetails;
+            child: Transform.translate(
+              offset: const Offset(0, -40),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 420),
+                  child: FutureBuilder<SemesterInformation>(
+                    future: subjectDetailsRepository.getSemesterInformation(),
+                    builder: (context, snapshot) {
+                      if(snapshot.connectionState == ConnectionState.waiting) {
+                        return Center(child: CircularProgressIndicator());
+                      }
+                      else if(snapshot.hasError) {
+                        return Center(child: Text("Hubo un error al obtener la informacion"));
+                      }
+                      
+                      final semesterInformation = snapshot.data!;
+                      final subjects = semesterInformation.subjectItemsWithDetails;
 
-                    return ListView.builder(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      itemCount: subjects.length,
-                      itemBuilder: (context, index) {
-                        final subject = subjects[index];
-                        return Text(subject.title);
-                      },
-                    );
-                  }
-                )
+                      return Column(
+                        children: [
+
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 16),
+                            child: SemesterInfoCard(semesterNumber: 1, semesterAge: 2026, semesterGrade: semesterInformation.semesterGrade)
+                          ),
+
+                          Expanded(
+                            child: ListView.builder(
+                              padding: const EdgeInsets.symmetric(horizontal: 16),
+                              itemCount: subjects.length,
+                              itemBuilder: (context, index) {
+                                final subject = subjects[index];
+                                return Text(subject.title);
+                              },
+                            ),
+                          ),
+                        ],
+                      );
+                    }
+                  )
+                ),
               ),
-            ),
-          ),
+            )
+          ), 
         ],
       ),
     );

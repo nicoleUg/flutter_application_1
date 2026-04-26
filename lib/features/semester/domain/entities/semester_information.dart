@@ -2,7 +2,7 @@ import 'package:flutter_application_1/features/semester/domain/entities/subject_
 
 class SemesterInformation {
   final List<SubjectItemDetails> subjectItemsWithDetails;
-  final int semesterGrade;
+  final double semesterGrade;
 
   const SemesterInformation({required this.semesterGrade, required this.subjectItemsWithDetails});
 }
