@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class HeaderCard extends StatelessWidget {
-  const HeaderCard({super.key});
+  final double bottomPadding;
+
+  const HeaderCard({super.key, this.bottomPadding = 24});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +25,7 @@ class HeaderCard extends StatelessWidget {
       child: SafeArea(
         bottom: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
+          padding: EdgeInsets.fromLTRB(20, 14, 20, bottomPadding),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
