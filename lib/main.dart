@@ -1,6 +1,13 @@
 import 'package:flutter/material.dart';
+//import 'package:flutter_application_1/features/home/home.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_application_1/features/semester/presentation/pages/semester.page.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+
   runApp(const MainApp());
 }
 
@@ -9,12 +16,10 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
-        ),
-      ),
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: SemesterPage(),
+      //home: Homepage()
     );
   }
 }
