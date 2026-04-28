@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-//import 'package:flutter_application_1/features/home/home.dart';
-import 'package:flutter_application_1/features/Notas_Page/notas.dart';
+//import 'features/home/home.dart';
+import 'features/Notas_Page/notas.dart';
 
 void main() {
   runApp(const MainApp());
@@ -14,6 +14,7 @@ class MainApp extends StatelessWidget {
     return const MaterialApp(
       debugShowCheckedModeBanner: false,
       home: NotasPage(),
+      //home: Homepage()
     );
   }
 }

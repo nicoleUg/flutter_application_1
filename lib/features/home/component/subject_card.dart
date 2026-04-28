@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/features/home/domain/subject_item.dart';
+import '../domain/subject_item.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class SubjectCard extends StatelessWidget {

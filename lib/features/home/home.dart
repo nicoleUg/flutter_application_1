@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/features/home/component/header_card.dart';
-import 'package:flutter_application_1/features/home/component/subject_card.dart';
-import 'package:flutter_application_1/features/home/domain/subject_item.dart';
+import 'component/header_card.dart';
+import 'component/subject_card.dart';
+import 'domain/subject_item.dart';
 
 class Homepage extends StatelessWidget {
   const Homepage({super.key});

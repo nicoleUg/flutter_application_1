@@ -5,9 +5,15 @@ import 'component/subject_card.dart';
 import 'domain/subject_item.dart';
 import 'domain/scrore_row.dart';
 
-class NotasPage extends StatelessWidget {
+class NotasPage extends StatefulWidget {
   const NotasPage({super.key});
 
+  @override
+  State<NotasPage> createState() => _NotasPageState();
+}
+
+class _NotasPageState extends State<NotasPage> {
+  int? expandedIndex;
   @override
   Widget build(BuildContext context) {
     final subjects = <SubjectItem>[
@@ -32,33 +38,98 @@ class NotasPage extends StatelessWidget {
       ),
       SubjectItem(
         title: 'BASE DE DATOS II',
-        score: 87,
+        code: 'SIS-410',
+        score: 80,
         iconPath: 'assets/icons/database.png',
         color: const Color(0xFF0E5A96),
+        expanded: true,
+        teacher: 'Ing. Quezada',
+        credits: 4,
+        finalScore: 75,
+        approved: true,
+        partials: const [
+          ScoreRow(label: 'Parcial 1:', value: '60'),
+          ScoreRow(label: 'Parcial 2:', value: '90'),
+          ScoreRow(label: 'Trabajos Prácticos:', value: '91'),
+          ScoreRow(label: 'Examen Final:', value: '70'),
+          ScoreRow(label: 'Asistencia:', value: '80%'),
+        ],
       ),
       SubjectItem(
         title: 'INTELIGENCIA ARTIFICIAL',
-        score: 85,
+        code: 'SIS-400',
+        score: 100,
         iconPath: 'assets/icons/ai.png',
         color: const Color(0xFF0E5A96),
+        expanded: true,
+        teacher: 'Ing. Pepe',
+        credits: 4,
+        finalScore: 100,
+        approved: true,
+        partials: const [
+          ScoreRow(label: 'Parcial 1:', value: '100'),
+          ScoreRow(label: 'Parcial 2:', value: '100'),
+          ScoreRow(label: 'Trabajos Prácticos:', value: '100'),
+          ScoreRow(label: 'Examen Final:', value: '100'),
+          ScoreRow(label: 'Asistencia:', value: '100%'),
+        ],
       ),
       SubjectItem(
         title: 'INGENIERÍA DE SOFTWARE',
+        code: 'SIS-430',
         score: 89,
         iconPath: 'assets/icons/software.png',
         color: const Color(0xFF0E5A96),
+        expanded: true,
+        teacher: 'Ing. Pedrito',
+        credits: 4,
+        finalScore: 92,
+        approved: true,
+        partials: const [
+          ScoreRow(label: 'Parcial 1:', value: '90'),
+          ScoreRow(label: 'Parcial 2:', value: '94'),
+          ScoreRow(label: 'Trabajos Prácticos:', value: '91'),
+          ScoreRow(label: 'Examen Final:', value: '93'),
+          ScoreRow(label: 'Asistencia:', value: '95%'),
+        ],
       ),
       SubjectItem(
         title: 'REDES DE COMPUTADORAS',
+        code: 'SIS-440',
         score: 84,
         iconPath: 'assets/icons/networks.png',
         color: const Color(0xFF0E5A96),
+        expanded: true,
+        teacher: 'Ing. Pepito',
+        credits: 4,
+        finalScore: 92,
+        approved: true,
+        partials: const [
+          ScoreRow(label: 'Parcial 1:', value: '90'),
+          ScoreRow(label: 'Parcial 2:', value: '94'),
+          ScoreRow(label: 'Trabajos Prácticos:', value: '91'),
+          ScoreRow(label: 'Examen Final:', value: '93'),
+          ScoreRow(label: 'Asistencia:', value: '95%'),
+        ],
       ),
       SubjectItem(
         title: 'TESIS DE GRADO I',
+        code: 'SIS-450',
         score: 75,
         iconPath: 'assets/icons/thesis.png',
         color: const Color(0xFF0E5A96),
+        expanded: true,
+        teacher: 'Ing. Peposo',
+        credits: 4,
+        finalScore: 92,
+        approved: true,
+        partials: const [
+          ScoreRow(label: 'Parcial 1:', value: '90'),
+          ScoreRow(label: 'Parcial 2:', value: '94'),
+          ScoreRow(label: 'Trabajos Prácticos:', value: '91'),
+          ScoreRow(label: 'Examen Final:', value: '93'),
+          ScoreRow(label: 'Asistencia:', value: '95%'),
+        ],
       ),
     ];
 
@@ -86,10 +157,19 @@ class NotasPage extends StatelessWidget {
                       children: [
                         const SemesterBanner(),
                         const SizedBox(height: 12),
-                        for (final subject in subjects) ...[
-                          SubjectCard(item: subject),
+                        for (int index = 0; index < subjects.length; index++) ...[
+                          SubjectCard(
+                            item: subjects[index],
+                            expanded: expandedIndex == index,
+                            onTap: () {
+                              setState(() {
+                                expandedIndex =
+                                    expandedIndex == index ? null : index;
+                              });
+                            },
+                          ),  
                           const SizedBox(height: 12),
-                        ],
+                        ],                                                                                                      
                       ],
                     ),
                   ),
