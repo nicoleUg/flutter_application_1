@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+//import 'features/home/home.dart';
+import 'features/Notas_Page/notas.dart';
 
 void main() {
   runApp(const MainApp());
@@ -10,11 +12,9 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
-        ),
-      ),
+      debugShowCheckedModeBanner: false,
+      home: NotasPage(),
+      //home: Homepage()
     );
   }
 }
