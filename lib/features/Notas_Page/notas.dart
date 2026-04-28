@@ -51,7 +51,7 @@ class NotasPage extends StatelessWidget {
       SubjectItem(
         title: 'REDES DE COMPUTADORAS',
         score: 84,
-        iconPath: 'assets/icons/network.png',
+        iconPath: 'assets/icons/networks.png',
         color: const Color(0xFF0E5A96),
       ),
       SubjectItem(

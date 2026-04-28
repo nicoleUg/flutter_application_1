@@ -147,15 +147,6 @@ class SubjectCard extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 8),
-            Text(
-              'Asistencia: ${item.attendance ?? ''}',
-              style: GoogleFonts.montserrat(
-                fontSize: 13.5,
-                fontWeight: FontWeight.w600,
-                color: const Color(0xFF111111),
-              ),
-            ),
           ],
         ),
       );

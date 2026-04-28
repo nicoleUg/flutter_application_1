@@ -46,7 +46,6 @@ class HeaderCard extends StatelessWidget {
                 height: 56,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  border: Border.all(color: const Color(0xFFD7B85C), width: 2),
                   image: const DecorationImage(
                     image: AssetImage('assets/images/logo_ucb.png'),
                     fit: BoxFit.cover,
@@ -68,7 +67,7 @@ class HeaderCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 1),
                     Text(
-                      'ALEJANDRO TORRES C.',
+                      'NICOLE UGARTE S.',
                       style: GoogleFonts.montserrat(
                         fontSize: 19,
                         height: 1.0,
@@ -78,7 +77,7 @@ class HeaderCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Carrera: ingeniería de Sistemas',
+                      'Carrera: ingeniería de Software',
                       style: GoogleFonts.montserrat(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w500,
@@ -86,7 +85,7 @@ class HeaderCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      '8° Semestre | Registro: 10536',
+                      '7° Semestre | Registro: 10536',
                       style: GoogleFonts.montserrat(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w500,

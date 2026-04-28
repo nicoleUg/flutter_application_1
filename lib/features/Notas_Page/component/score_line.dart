@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class ScoreLine extends StatelessWidget {
-  const ScoreLine({required this.label, required this.value});
+  const ScoreLine({super.key, required this.label, required this.value});
 
   final String label;
   final String value;

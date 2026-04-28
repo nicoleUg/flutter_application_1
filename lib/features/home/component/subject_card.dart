@@ -3,7 +3,7 @@ import 'package:flutter_application_1/features/home/domain/subject_item.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class SubjectCard extends StatelessWidget {
-  const SubjectCard({required this.item});
+  const SubjectCard({super.key, required this.item});
 
   final SubjectItem item;
 
